@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+     <!-- AOS -->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('images/contact us bg image.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .hero-section {
+            height: 350px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .curve-svg {
+            width: 100%;
+            height: 80px;
+            fill: #8d8b8b;
+            position: absolute;
+            bottom: 0;
+        }
+
+        .form-wrapper {
+            margin-top: -30px;
+            padding-bottom: 50px;
+        }
+
+        .form-card {
+            border-radius: 25px;
+            overflow: hidden;
+            background: #8d8b8b;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+                margin-top: 100px;
+        }
+
+        /* Email styling*/
+        .mail-link {
+            color: #ffeb3b;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .mail-link:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Map Heading Styling */
+        .map-header {
+            text-align: center;
+            margin: 60px 0 30px;
+        }
+        .map-header h2 {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            display: inline-block;
+            border-bottom: 3px solid #ffeb3b;
+            padding-bottom: 10px;
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            height: 450px;
+            border: 8px solid rgba(255,255,255,0.1);
+        }
+
+        iframe { width: 100%; height: 100%; border: 0; }
+    </style>
+</head>
+<body>
+     <section class="et-hero-tabs header">
+
+    <div class="et-hero-tabs-container fixed-top sticky-top navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+
+      <div class="container-fluid">
+
+        <div class="navbar-brand">
+          <img src="images/logsss.png" alt="" class="de img-fluid">
+        </div>
+
+        <!-- Hamburger -->
+    <button class="navbar-toggler ms-auto shadow-none" type="button" 
+        style=" border: none; padding: 5px 10px;" 
+        data-bs-toggle="collapse" 
+        data-bs-target="#mainNav">
+  <span class="navbar-toggler-icon" style="filter: brightness(0);"></span>
+</button>
+
+<div class="collapse navbar-collapse justify-content-center " id="mainNav" style="background: linear-gradient(90deg, rgba(253, 255, 245, 1) 0%, rgba(245, 235, 201, 1) 47%, rgba(235, 122, 122, 1) 77%, rgba(242, 56, 56, 1) 100%);">
+  
+  <div class="navbar-nav align-items-center w-100 justify-content-center">
+    <a class="et-hero-tab nav-link px-3" href="index.html">home</a>
+    <a class="et-hero-tab nav-link px-3" href="aboutus.html">About Us</a>
+    <a class="et-hero-tab nav-link px-3" href="gallery.html">gallery</a>
+    <a class="et-hero-tab nav-link px-3" href="register.html">register</a>
+     <a class="et-hero-tab nav-link px-3" href="contactus.html">Contact Us</a>
+
+    <div class="d-flex px-3 py-2 py-lg-0">
+      <a class="et-hero-tab icon-link px-2" href="loginform.html" title="Account">
+        <i class="fa-regular fa-circle-user fa-lg"></i>
+      </a>
+      <a class="et-hero-tab icon-link px-2" href="tel:1234567890" title="Phone">
+        <i class="fa-solid fa-square-phone fa-lg"></i>
+      </a>
+      <a class="et-hero-tab icon-link px-2" href="#de" title="Sign In">
+        <i class="fa-regular fa-circle-question fa-lg"></i>
+      </a>
+    </div>
+
+    
+  </div>
+
+</div>
+
+      <span class="et-hero-tab-slider"></span>
+
+    </div>
+
+  </section>
+
+
+    <section class="hero-section animate__animated animate__fadeIn">
+        <div class="container text-center">
+            <h1 class="display-3 fw-bold">Contact Us</h1>
+            <p class="fs-5">Have questions? We’d love to hear from you.</p>
+        </div>
+        <svg class="curve-svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,213.3C672,224,768,224,864,197.3C960,171,1056,117,1152,101.3C1248,85,1344,107,1392,117.3L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+        </svg>
+    </section>
+
+    <div class="form-wrapper">
+        <div class="container">
+            <div class="row g-0 form-card animate__animated animate__zoomIn">
+                <div class="col-md-6 p-5">
+                    <h2 class="fw-bold mb-3">Get In Touch</h2>
+                    <p class="mb-4">Email us at: <a href="mailto:info@yourcompany.com" class="mail-link">info@weddingplanner.com</a></p>
+                    
+                    <form id="contactForm">
+                        <div class="mb-3"><input type="text" id="name" class="form-control py-3" placeholder="Enter your name"></div>
+                        <div class="mb-3"><input type="email" id="email" class="form-control py-3" placeholder="Enter a valid email address"></div>
+                        <div class="mb-4"><textarea id="message" class="form-control py-3" rows="4" placeholder="Enter your message"></textarea></div>
+                        <button type="submit" class="btn btn-dark btn-lg w-100 py-3 fw-bold">SUBMIT</button>
+                    </form>
+                </div>
+                <div class="col-md-6 d-none d-md-block">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2069" class="w-100 h-100" style="object-fit:cover;">
+                </div>
+            </div>
+
+            <div class="map-header animate__animated animate__fadeInUp">
+                <h2>📍 Find Our Live Location</h2>
+                <p class="text-light mt-2">Visit us at our headquarters for a coffee and a chat!</p>
+            </div>
+
+            <div class="map-container animate__animated animate__slideInUp">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3403.123!2d74.341!3d31.520!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDMxJzEyLjAiTiA3NMKwMjAnMjcuNiJF!5e0!3m2!1sen!2s!4v1625000000000" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form Validation with Alert
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const n = document.getElementById('name').value;
+            const em = document.getElementById('email').value;
+            const m = document.getElementById('message').value;
+
+            if(!n || !em || !m) {
+                alert("❌ OOPS! Please fill the form before submitting.");
+            } else {
+                alert("✅ Success! Your message has been sent.");
+                this.reset();
+            }
+        });
+
+        // GeoLocation API 
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(position => {
+                console.log("User Latitude: ", position.coords.latitude);
+                console.log("User Longitude: ", position.coords.longitude);
+            });
+        }
+    </script>
+
+     <footer class="footer mt-5">
+    <div class="container">
+      <div class="row gy-4">
+        <!-- Brand -->
+        <div class="col-lg-4 col-md-6">
+          <h4 class="footer-brand">Premier Wedding Rentals</h4>
+          <p class="footer-text">
+            Making your special day unforgettable with premium wedding rentals. From elegant chairs to luxurious decor,
+            we bring your dream wedding to life.
+          </p>
+          <p class="footer-text">
+            <i class="fas fa-phone"></i> (031) 285-0284 <br>
+            <i class="fas fa-envelope"></i> info@wedding planner.com
+          </p>
+          <!-- Social Media Icons -->
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-lg-2 col-md-6">
+          <h5 class="footer-title">Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="index(1).html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="gallery.html"><i class="fas fa-gem"></i> Our Collection</a></li>
+            <li><a href="contactus.html"><i class="fas fa-envelope"></i> Get In Touch</a></li>
+            <li><a href="#de"><i class="fas fa-question-circle"></i> FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Our Services</h5>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-chair"></i> Wedding Chairs</a></li>
+            <li><a href="#"><i class="fas fa-utensils"></i> Luxury Tables</a></li>
+            <li><a href="#"><i class="fas fa-palette"></i> Event Decor</a></li>
+            <li><a href="#"><i class="fas fa-box"></i> Custom Packages</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Newsletter</h5>
+          <p class="footer-text">Subscribe for exclusive offers, wedding tips, and updates.</p>
+          <form class="footer-form">
+            <input type="email" class="form-control mb-2" placeholder="Enter your email" required>
+            <button type="submit" class="btn btn-footer w-100">
+              <i class="fas fa-paper-plane"></i> Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom text-center mt-4">
+        <p class="mb-0">
+          © <span id="year"></span> Premier Wedding Rentals. All Rights Reserved. | Designed with <i
+            class="fas fa-heart" style="color: #cf1d1d;"></i> for your special day.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // Set the current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
