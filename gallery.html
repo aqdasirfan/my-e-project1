@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Gallery - DreamWeddings</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+        crossorigin="anonymous"></script>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fafafa;
+            color: #333;
+        }
+
+        .header {
+            text-align: center;
+            padding: 50px 20px;
+           background: #d10202;
+background: linear-gradient(90deg, rgba(209, 2, 2, 1) 0%, rgba(252, 174, 174, 1) 45%, rgba(250, 165, 165, 1) 59%, rgba(240, 2, 2, 1) 100%);
+            color: #5a4a42;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin: 0;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            margin: 10px 0 0;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .overlay {
+            transform: translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #5a4a42;
+            color: white;
+        }
+
+        /* Lightbox styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .lightbox:target {
+            display: flex;
+        }
+    </style>
+
+</head>
+
+<body>
+     <section class="et-hero-tabs header">
+
+    <div class="et-hero-tabs-container fixed-top sticky-top navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+
+      <div class="container-fluid">
+
+        <div class="navbar-brand">
+          <img src="images/logsss.png" alt="" class="de img-fluid">
+        </div>
+
+        <!-- Hamburger -->
+    <button class="navbar-toggler ms-auto shadow-none" type="button" 
+        style=" border: none; padding: 5px 10px;" 
+        data-bs-toggle="collapse" 
+        data-bs-target="#mainNav">
+  <span class="navbar-toggler-icon" style="filter: brightness(0);"></span>
+</button>
+
+<div class="collapse navbar-collapse justify-content-center " id="mainNav" style="background: linear-gradient(90deg, rgba(253, 255, 245, 1) 0%, rgba(245, 235, 201, 1) 47%, rgba(235, 122, 122, 1) 77%, rgba(242, 56, 56, 1) 100%);">
+  
+  <div class="navbar-nav align-items-center w-100 justify-content-center">
+    <a class="et-hero-tab nav-link px-3" href="index.html">home</a>
+    <a class="et-hero-tab nav-link px-3" href="aboutus.html">About Us</a>
+    <a class="et-hero-tab nav-link px-3" href="gallery.html">gallery</a>
+    <a class="et-hero-tab nav-link px-3" href="register.html">register</a>
+     <a class="et-hero-tab nav-link px-3" href="contactus.html">Contact Us</a>
+
+    <div class="d-flex px-3 py-2 py-lg-0">
+      <a class="et-hero-tab icon-link px-2" href="loginform.html" title="Account">
+        <i class="fa-regular fa-circle-user fa-lg"></i>
+      </a>
+      <a class="et-hero-tab icon-link px-2" href="tel:1234567890" title="Phone">
+        <i class="fa-solid fa-square-phone fa-lg"></i>
+      </a>
+      <a class="et-hero-tab icon-link px-2" href="#de" title="Sign In">
+        <i class="fa-regular fa-circle-question fa-lg"></i>
+      </a>
+    </div>
+
+    
+  </div>
+
+</div>
+
+      <span class="et-hero-tab-slider"></span>
+
+    </div>
+
+  </section>
+
+    <!-- <header> -->
+    <div class="header">
+        <h1>Our Wedding Gallery</h1>
+        <p>Inspiration for your perfect day</p>
+        <!-- </header> -->
+    </div>
+    <main>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="images/1.jpg" alt="Romantic outdoor venue">
+                <div class="overlay">
+                    <h3>indoor Elegance</h3>
+                    <p>They offer enhanced privacy, security, and flexible, often blank-slate environments for events,
+                        ensuring comfort and convenience for guests year-round. </p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/2.jpg" alt="Romantic outdoor venue">
+                <div class="overlay">
+                    <h3>indoor Elegance</h3>
+                    <p>They offer enhanced privacy, security, and flexible, often blank-slate environments for events,
+                        ensuring comfort and convenience for guests year-round. </p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/3.jpg" alt="Romantic outdoor venue">
+                <div class="overlay">
+                    <h3>indoor Elegance</h3>
+                    <p>They offer enhanced privacy, security, and flexible, often blank-slate environments for events,
+                        ensuring comfort and convenience for guests year-round. </p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/4.jpg" alt="Romantic outdoor venue">
+                <div class="overlay">
+                    <h3>indoor Elegance</h3>
+                    <p>They offer enhanced privacy, security, and flexible, often blank-slate environments for events,
+                        ensuring comfort and convenience for guests year-round. </p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/5.jpg" alt="Romantic outdoor venue">
+                <div class="overlay">
+                    <h3>Outdoor Elegance</h3>
+                    <p>Stunning garden settings for intimate ceremonies.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/6.jpg" alt="Romantic outdoor venue">
+                <div class="overlay">
+                    <h3>Outdoor Elegance</h3>
+                    <p>Stunning garden settings for intimate ceremonies.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/d1.jpg" alt="Romantic outdoor venue">
+                <div class="overlay">
+                    <h3>Dining Theme</h3>
+                    <p>Stunning garden settings for intimate ceremonies.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/d2.jpg" alt="Romantic outdoor venue">
+                <div class="overlay">
+                    <h3>Dining Theme</h3>
+                    <p>Stunning garden settings for intimate ceremonies.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/d3.jpg" alt="Romantic outdoor venue">
+                <div class="overlay">
+                    <h3>Dining Theme</h3>
+                    <p>Stunning garden settings for intimate ceremonies.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/d4.jpg" alt="Romantic outdoor venue">
+                <div class="overlay">
+                    <h3>Dining Theme</h3>
+                    <p>Stunning garden settings for intimate ceremonies.</p>
+                </div>
+            </div>
+
+
+            <div class="gallery-item">
+                <img src="images/d5.jpg" alt="Romantic outdoor venue">
+                <div class="overlay">
+                    <h3>Dining Theme</h3>
+                    <p>Stunning garden settings for intimate ceremonies.</p>
+                </div>
+            </div>
+
+
+            <div class="gallery-item">
+                <img src="images/floral1.jpg" alt="Elegant bridal gown">
+                <div class="overlay">
+                    <h3>Floral Designs</h3>
+                    <p>Seasonal blooms to enhance your decor.</p>
+                </div>
+            </div>
+
+
+
+
+            <div class="gallery-item">
+                <img src="images/floral2.jpg" alt="Beautiful floral bouquets">
+                <div class="overlay">
+                    <h3>Floral Designs</h3>
+                    <p>Seasonal blooms to enhance your decor.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/floral3.jpg" alt="Beautiful floral bouquets">
+                <div class="overlay">
+                    <h3>Floral Designs</h3>
+                    <p>Seasonal blooms to enhance your decor.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/floral4.jpg" alt="Beautiful floral bouquets">
+                <div class="overlay">
+                    <h3>Floral Designs</h3>
+                    <p>Seasonal blooms to enhance your decor.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/floral5.jpg" alt="Beautiful floral bouquets">
+                <div class="overlay">
+                    <h3>Floral Designs</h3>
+                    <p>Seasonal blooms to enhance your decor.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/floral6.jpg" alt="Beautiful floral bouquets">
+                <div class="overlay">
+                    <h3>Floral Designs</h3>
+                    <p>Seasonal blooms to enhance your decor.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/floral7.jpg" alt="Beautiful floral bouquets">
+                <div class="overlay">
+                    <h3>Floral Designs</h3>
+                    <p>Seasonal blooms to enhance your decor.</p>
+                </div>
+            </div>
+            <!-- Add more gallery items as needed -->
+        </div>
+    </main>
+
+     <footer class="footer mt-5">
+    <div class="container">
+      <div class="row gy-4">
+        <!-- Brand -->
+        <div class="col-lg-4 col-md-6">
+          <h4 class="footer-brand">Premier Wedding Rentals</h4>
+          <p class="footer-text">
+            Making your special day unforgettable with premium wedding rentals. From elegant chairs to luxurious decor,
+            we bring your dream wedding to life.
+          </p>
+          <p class="footer-text">
+            <i class="fas fa-phone"></i> (031) 285-0284 <br>
+            <i class="fas fa-envelope"></i> info@wedding planner.com
+          </p>
+          <!-- Social Media Icons -->
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-lg-2 col-md-6">
+          <h5 class="footer-title">Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="index(1).html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="gallery.html"><i class="fas fa-gem"></i> Our Collection</a></li>
+            <li><a href="contactus.html"><i class="fas fa-envelope"></i> Get In Touch</a></li>
+            <li><a href="#de"><i class="fas fa-question-circle"></i> FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Our Services</h5>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-chair"></i> Wedding Chairs</a></li>
+            <li><a href="#"><i class="fas fa-utensils"></i> Luxury Tables</a></li>
+            <li><a href="#"><i class="fas fa-palette"></i> Event Decor</a></li>
+            <li><a href="#"><i class="fas fa-box"></i> Custom Packages</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Newsletter</h5>
+          <p class="footer-text">Subscribe for exclusive offers, wedding tips, and updates.</p>
+          <form class="footer-form">
+            <input type="email" class="form-control mb-2" placeholder="Enter your email" required>
+            <button type="submit" class="btn btn-footer w-100">
+              <i class="fas fa-paper-plane"></i> Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom text-center mt-4">
+        <p class="mb-0">
+          © <span id="year"></span> Premier Wedding Rentals. All Rights Reserved. | Designed with <i
+            class="fas fa-heart" style="color: #cf1d1d;"></i> for your special day.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // Set the current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+
+    <!-- <script >
+        document.addEventListener('DOMContentLoaded', function() {
+    const galleryItems = document.querySelectorAll('.gallery-item img');
+    
+    galleryItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = `<img src="${this.src}" alt="${this.alt}">`;
+            document.body.appendChild(lightbox);
+            
+            lightbox.addEventListener('click', function() {
+                document.body.removeChild(lightbox);
+            });
+        });
+    });
+}); 
+    </script>-->
+</body>
+
+</html>src="script.js"

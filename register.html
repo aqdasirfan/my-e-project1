@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Planner - Register</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+        crossorigin="anonymous"></script>
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Enhanced premium styles for register page */
+        body {
+            background-image: url(images/flower.jpg);
+            font-family: 'Georgia', serif;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #333;
+        }
+
+        .register-section {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 248, 248, 0.9));
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            max-width: 600px;
+            margin: 50px auto;
+            text-align: center;
+            margin-top: 120px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .register-section h1 {
+            color: #3d0600;
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .register-section p {
+            color: #666;
+            font-family: 'Arial', sans-serif;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .register-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-floating {
+            margin-bottom: 20px;
+        }
+
+        .register-form input,
+        .register-form select,
+        .register-form textarea {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .register-form input:focus,
+        .register-form select:focus,
+        .register-form textarea:focus {
+            border-color: #d4a574;
+            outline: none;
+            box-shadow: 0 0 10px rgba(212, 167, 116, 0.5);
+            background-color: #fff;
+        }
+
+        .register-form button {
+            background: linear-gradient(135deg, #f18383, #ec5050);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .register-form button:hover {
+            background: linear-gradient(135deg, #ec5050, #d43d3d);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(236, 80, 80, 0.4);
+        }
+
+        /* Wedding icon */
+        .register-section::before {
+            content: "💍";
+            font-size: 4em;
+            display: block;
+            margin-bottom: 20px;
+            color: #d4a574;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Form sections for better organization */
+        .form-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            border: 1px solid rgba(212, 167, 116, 0.3);
+        }
+
+        .form-section h3 {
+            color: #3d0600;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        /* File upload styling */
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-upload label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            border: 2px dashed #d4a574;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            color: #666;
+        }
+
+        .file-upload label:hover {
+            border-color: #ec5050;
+            background-color: rgba(236, 80, 80, 0.1);
+        }
+
+        .file-upload label i {
+            margin-right: 10px;
+            color: #d4a574;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .register-section {
+                margin: 20px;
+                padding: 20px;
+            }
+            .register-section h1 {
+                font-size: 2.2em;
+            }
+        }
+    </style>
+
+    <script>
+        function showConfirmationMessage() {
+            const form = document.forms['a'];
+            if (form) {
+                form.style.display = 'none';
+            }
+            alert('Registration successful! You can now log in.');
+        }
+
+        function registerUser(event) {
+            event.preventDefault();
+            const form = document.forms['a'];
+            const name = form.name.value.trim();
+            const email = form.email.value.trim();
+            const pass = form.pass.value.trim();
+            const phone = form.phone.value.trim();
+            const address = form.address.value.trim();
+            const weddingDate = form.weddingDate.value;
+            const foodVendor = form.foodVendor.value;
+            const themeInfo = form.themeInfo.files[0];
+
+            console.log('User registered:', { name, email, phone, address, weddingDate, foodVendor, themeInfo });
+
+            showConfirmationMessage();
+        }
+    </script>
+</head>
+
+<body>
+  <section class="et-hero-tabs header">
+
+    <div class="et-hero-tabs-container fixed-top sticky-top navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+
+      <div class="container-fluid">
+
+        <div class="navbar-brand">
+          <img src="images/logsss.png" alt="" class="de img-fluid">
+        </div>
+
+        <!-- Hamburger -->
+    <button class="navbar-toggler ms-auto shadow-none" type="button" 
+        style=" border: none; padding: 5px 10px;" 
+        data-bs-toggle="collapse" 
+        data-bs-target="#mainNav">
+  <span class="navbar-toggler-icon" style="filter: brightness(0);"></span>
+</button>
+
+<div class="collapse navbar-collapse justify-content-center " id="mainNav" style="background: linear-gradient(90deg, rgba(253, 255, 245, 1) 0%, rgba(245, 235, 201, 1) 47%, rgba(235, 122, 122, 1) 77%, rgba(242, 56, 56, 1) 100%);">
+  
+  <div class="navbar-nav align-items-center w-100 justify-content-center">
+    <a class="et-hero-tab nav-link px-3" href="index.html">home</a>
+    <a class="et-hero-tab nav-link px-3" href="aboutus.html">About Us</a>
+    <a class="et-hero-tab nav-link px-3" href="gallery.html">gallery</a>
+    <a class="et-hero-tab nav-link px-3" href="register.html">register</a>
+     <a class="et-hero-tab nav-link px-3" href="contactus.html">Contact Us</a>
+
+    <div class="d-flex px-3 py-2 py-lg-0">
+      <a class="et-hero-tab icon-link px-2" href="loginform.html" title="Account">
+        <i class="fa-regular fa-circle-user fa-lg"></i>
+      </a>
+      <a class="et-hero-tab icon-link px-2" href="tel:1234567890" title="Phone">
+        <i class="fa-solid fa-square-phone fa-lg"></i>
+      </a>
+      <a class="et-hero-tab icon-link px-2" href="#de" title="Sign In">
+        <i class="fa-regular fa-circle-question fa-lg"></i>
+      </a>
+    </div>
+
+    
+  </div>
+
+</div>
+
+      <span class="et-hero-tab-slider"></span>
+
+    </div>
+
+  </section>
+
+
+    <section class="section register-section">
+        <h1>Join Our Wedding Planning Family</h1>
+        <p>Create your account to start planning your perfect day!</p>
+
+        <form action="" name="a" onsubmit="registerUser(event)">
+            <!-- Existing Account Details -->
+            <div class="form-section">
+                <h3><i class="fas fa-user"></i> Account Details</h3>
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="floatingName" placeholder="Full Name" required name="name">
+                    <label for="floatingName">Full Name</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="email" class="form-control" id="floatingEmail" placeholder="name@example.com" required name="email">
+                    <label for="floatingEmail">Email Address</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="password" class="form-control" id="floatingPassword" placeholder="Password" required name="pass">
+                    <label for="floatingPassword">Password</label>
+                </div>
+            </div>
+
+            <!-- Added Personal Details -->
+            <div class="form-section">
+                <h3><i class="fas fa-id-card"></i> Personal Details</h3>
+                <div class="form-floating mb-3">
+                    <input type="tel" class="form-control" id="floatingPhone" placeholder="Phone Number" required name="phone">
+                    <label for="floatingPhone">Phone Number</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <textarea class="form-control" id="floatingAddress" placeholder="Address" style="height: 100px;" required name="address"></textarea>
+                    <label for="floatingAddress">Address</label>
+                </div>
+            </div>
+
+            <!-- Added Wedding Date -->
+            <div class="form-section">
+                <h3><i class="fas fa-calendar-alt"></i> Wedding Details</h3>
+                <div class="form-floating mb-3">
+                    <input type="date" class="form-control" id="floatingWeddingDate" required name="weddingDate">
+                    <label for="floatingWeddingDate">Wedding Date</label>
+                </div>
+            </div>
+
+            <!-- Added Food Vendors Selection -->
+            <div class="form-section">
+                <h3><i class="fas fa-utensils"></i> Food Vendors</h3>
+                <div class="form-floating mb-3">
+                    <select class="form-select" id="floatingFoodVendor" required name="foodVendor">
+                        <option value="">Select a Food Vendor</option>
+                        <option value="vendor1">Elegant Catering Co.</option>
+                        <option value="vendor2">Gourmet Delights</option>
+                        <option value="vendor3">Romantic Bites</option>
+                        <option value="vendor4">Luxury Feast</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <label for="floatingFoodVendor">Preferred Food Vendor</label>
+                </div>
+            </div>
+
+            <!-- Added Theme Info Uploading -->
+            <div class="form-section">
+                <h3><i class="fas fa-palette"></i> Theme Information</h3>
+                <div class="file-upload">
+                    <input type="file" id="themeInfo" name="themeInfo" accept="image/*,.pdf,.doc,.docx" required>
+                    <label for="themeInfo">
+                        <i class="fas fa-cloud-upload-alt"></i> Upload Theme Inspiration (Image, PDF, or Doc)
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit">Register Now</button>
+        </form>
+    </section>
+
+     <footer class="footer mt-5">
+    <div class="container">
+      <div class="row gy-4">
+        <!-- Brand -->
+        <div class="col-lg-4 col-md-6">
+          <h4 class="footer-brand">Premier Wedding Rentals</h4>
+          <p class="footer-text">
+            Making your special day unforgettable with premium wedding rentals. From elegant chairs to luxurious decor,
+            we bring your dream wedding to life.
+          </p>
+          <p class="footer-text">
+            <i class="fas fa-phone"></i> (031) 285-0284 <br>
+            <i class="fas fa-envelope"></i> info@wedding planner.com
+          </p>
+          <!-- Social Media Icons -->
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-lg-2 col-md-6">
+          <h5 class="footer-title">Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="index(1).html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="gallery.html"><i class="fas fa-gem"></i> Our Collection</a></li>
+            <li><a href="contactus.html"><i class="fas fa-envelope"></i> Get In Touch</a></li>
+            <li><a href="#de"><i class="fas fa-question-circle"></i> FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Our Services</h5>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-chair"></i> Wedding Chairs</a></li>
+            <li><a href="#"><i class="fas fa-utensils"></i> Luxury Tables</a></li>
+            <li><a href="#"><i class="fas fa-palette"></i> Event Decor</a></li>
+            <li><a href="#"><i class="fas fa-box"></i> Custom Packages</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Newsletter</h5>
+          <p class="footer-text">Subscribe for exclusive offers, wedding tips, and updates.</p>
+          <form class="footer-form">
+            <input type="email" class="form-control mb-2" placeholder="Enter your email" required>
+            <button type="submit" class="btn btn-footer w-100">
+              <i class="fas fa-paper-plane"></i> Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom text-center mt-4">
+        <p class="mb-0">
+          © <span id="year"></span> Premier Wedding Rentals. All Rights Reserved. | Designed with <i
+            class="fas fa-heart" style="color: #cf1d1d;"></i> for your special day.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // Set the current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+
+</html>

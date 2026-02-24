@@ -1,0 +1,652 @@
+body {
+  font-family: "Century Gothic", 'Lato', sans-serif;
+  padding: none;
+  margin: none;
+  
+}
+
+a {
+  text-decoration: none;
+}
+
+.et-hero-tabs,
+header,
+.et-slide {
+  display: flex;
+  flex-direction: column;
+  margin-top: none;
+  position: fixed;
+  justify-content: center;
+  align-items: center;
+  height: 80px;
+  position: relative;
+  background: #eeeded;
+  text-align: center;
+  padding: none;
+
+  h1 {
+    font-size: 2rem;
+    margin: 0;
+    letter-spacing: 0.4rem;
+  }
+
+  h3 {
+    font-size: 1rem;
+    letter-spacing: 0.3rem;
+    opacity: 0.6;
+  }
+}
+
+.et-hero-tabs-container,
+.nav-item dropdown {
+  display: flex;
+  flex-direction: row;
+  position: absolute;
+  bottom: 0;
+  padding-top: none;
+  position: fixed;
+  width: 100%;
+  height: 80px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+ background: #fdfff5;
+background: linear-gradient(90deg, rgba(253, 255, 245, 1) 0%, rgba(245, 235, 201, 1) 47%, rgba(235, 122, 122, 1) 77%, rgba(242, 56, 56, 1) 100%);
+  z-index: 10;
+
+  &--top {
+    position: fixed;
+    top: 0;
+  }
+}
+
+.et-hero-tab,
+.nav-item,
+.dropdown {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  color: #000;
+  letter-spacing: 0.1rem;
+  transition: all 0.5s ease;
+  font-size: 0.8rem;
+
+  &:hover {
+    color: rgb(0, 0, 0);
+    opacity: 2;
+    border-bottom: solid 5px rgb(255, 255, 255);
+    /* background: rgba(58, 1, 1, 0.8); */
+    transition: all 0.5s ease;
+  }
+}
+
+.et-hero-tab-slider {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  background: #66B1F1;
+  transition: left 0.3s ease;
+}
+
+
+  .et-hero-tab {
+    font-size: 1rem;
+  }
+
+
+.image-with-overlay {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Video */
+.hero {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dark Overlay */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* Darkness level */
+}
+
+/* Content on top */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  width: 1000px;
+  padding-left: 250px;
+}
+
+ button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  background: #ff4d4d;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.et-hero-tabs-header {
+  letter-spacing: 20px;
+  display: flex;
+  width: 100%;
+  position: fixed;
+
+  background-color: #fffdfd;
+}
+
+.de {
+  width: 100px;
+  height: 60px;
+}
+
+.hero {
+  width: 100%;
+  height: 800px;
+  overflow: hidden;
+  object-fit: cover;
+  opacity: 0.4;
+
+}
+
+.image-with-overlay {
+  width: 100%;
+  height: 800px;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  background-color: black;
+  background-size: cover;
+  background-position: center;
+}
+
+.intro{
+  position: relative;
+  height: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: black;
+  text-align: center;
+ width:100%;
+  background-image: url(images/flower.jpg);
+  background-repeat: no-repeat;
+  background-size:cover;
+  background-position: center;
+}
+.intro-content {
+  max-width: 800px;
+  padding: 20px;
+  padding-top: 90px;
+}
+.portfolio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px ;
+  gap: 50px;
+  background-image: url(images/paaatt.jpg);
+ 
+}
+
+/* Left Side */
+.portfolio-images {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.portfolio-images img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Right Side */
+.portfolio-content {
+  flex: 1;
+}
+
+.portfolio-content h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.portfolio-content p {
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.portfolio-content 
+button:hover {
+  background-color: #a85c65;
+}
+
+h1 {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 60px;
+
+}
+/* Section Layout */
+.cards-section {
+  display: flex;
+  justify-content: center;
+  gap: 90px;
+  padding: 60px;
+  flex-wrap: wrap;
+}
+
+/* Card Box */
+.card {
+  width: 320px;
+  height: 300px;
+  background: #ffffff;
+  color: rgb(0, 0, 0);
+  /* border-radius: 15px; */
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  justify-content: center;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  text-align:left ;
+  padding: 20px;
+  /* border-color: #ffffff; */
+}
+
+/* Icon Style */
+.card i {
+  font-size: 50px;
+  margin-bottom: 15px;
+  transition: transform 0.4s ease;
+}
+
+/* Hidden Text */
+.card p {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+  font-size: 14px;
+}
+
+/* Hover Effect */
+.card:hover {
+  background: #b1b2b3;
+}
+
+.card:hover i {
+  transform: scale(1.2);
+}
+
+.card:hover p {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Main Layout */
+.divide {
+  display: flex;
+  align-items: flex-start;   /* aligns top properly */
+  justify-content: space-between;
+  padding: 0px;
+}
+
+/* LEFT IMAGE SIDE */
+.faq-img {
+  flex: 1;
+  padding-top: 30px;
+
+}
+
+.faq-img img {
+  width: 100%;
+  max-width: 650px;
+  height: 600px;
+  display: block;
+  border-radius: 10px;
+}
+
+/* RIGHT FAQ SIDE */
+.faq-section {
+  flex: 1;
+  max-width: 750px;
+   height: 600px;
+  background-color: hsl(0, 0%, 100%);
+  padding: 30px;
+  color: rgb(0, 0, 0);
+  font-family: Arial, sans-serif;
+  margin-top: 50px;
+}
+
+/* FAQ Styling */
+.faq-item {
+  margin-bottom: 20px;
+  border-bottom: 1px solid #555;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 15px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 18px;
+  color: #000000;
+  cursor: pointer;
+}
+
+.faq-question:hover {
+  background-color:#ff4d4d;
+}
+
+.faq-answer {
+  display: none;
+  padding: 15px;
+  background-color: #ffffff;
+  border-left: 4px solid #ff4d4d;
+}
+@media (max-width: 768px) {
+  .divide {
+    flex-direction: column;
+  }
+}
+
+       :root {
+            --bg-color: #e7e7e7;
+            --text-main: #1a1a1a;
+            --accent: #8A7968; /* Bronze/Gold */
+        }
+
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: #aaa;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+            40% {transform: translateX(-50%) translateY(-10px);}
+            60% {transform: translateX(-50%) translateY(-5px);}
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(20px); }
+        }
+
+        /* --- Horizontal Scroll Section --- */
+        .horizontal-scroll-wrapper {
+            position: relative;
+            height: 400vh; /* Height dictates how long user scrolls to traverse width */
+            background: var(--bg-color);
+        }
+
+        .sticky-container {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            overflow: hidden; /* Hide the overflow of the track */
+        }
+
+        /* The track that moves horizontally */
+        .horizontal-track {
+            display: flex;
+            gap: 5vw;
+            padding: 0 10vw;
+            will-change: transform;
+        }
+
+        /* --- Slide Styles --- */
+        .slide {
+            flex: 0 0 auto;
+            width: 70vw; /* Width of each slide */
+            max-width: 900px;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .slide-image-container {
+            width: 60%;
+            height: 100%;
+            position: relative;
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .slide-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .slide:hover .slide-image {
+            transform: scale(1.03);
+        }
+
+        /* Text overlaying the slide */
+        .slide-text {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45%;
+            background-color: var(--bg-color);
+            padding: 3rem;
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .slide-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            color: #750909;
+            position: absolute;
+            top: -40px;
+            left: 20px;
+            z-index: -1;
+            font-weight: 600;
+        }
+
+        .slide-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            margin: 0 0 1rem 0;
+            font-weight: 500;
+            line-height: 1.1;
+        }
+
+        .slide-desc {
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .slide-link {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent);
+            padding-bottom: 5px;
+            transition: letter-spacing 0.3s ease;
+        }
+
+        .slide-link:hover {
+            letter-spacing: 4px;
+        }
+
+        /* --- Progress Bar --- */
+        .progress-container {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: rgba(0,0,0,0.1);
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .progress-container.visible {
+            opacity: 1;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+        }
+
+        @media (max-width: 768px) {
+            .slide { width: 85vw; }
+            .slide-text { position: relative; width: 100%; top: auto; right: auto; transform: none; margin-top: -50px; }
+            .slide-image-container { width: 100%; height: 50%; }
+            .horizontal-scroll-wrapper { height: 300vh; }
+        }
+
+
+
+/* Custom Footer Styles for Wedding Theme */
+.footer {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  color: #696866;
+  padding: 60px 0 20px;
+  border-top: 3px solid #f10a0a;
+  font-family: 'Georgia', serif;
+  
+}
+
+.footer-brand {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #980a0a;
+  margin-bottom: 15px;
+}
+
+.footer-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.footer-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #640000;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.footer-title::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 2px;
+  background: #ff0000;
+  margin-top: 5px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #6c757d;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #700c0c;
+}
+
+.footer-form input {
+  border-radius: 25px;
+  border: 1px solid #ced4da;
+  padding: 10px 15px;
+}
+
+.btn-footer {
+  background: #b82114e6;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 10px;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.btn-footer:hover {
+  background: #b81c0b;
+}
+
+.footer-bottom {
+  border-top: 1px solid #dee2e6;
+  padding-top: 20px;
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+.social-icons {
+  margin-top: 20px;
+}
+
+.social-icons a {
+  color: #e31e1e;
+  margin: 0 10px;
+  font-size: 1.5rem;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #590303;
+}
+
+
+
+
+
+
+
